@@ -425,14 +425,6 @@ class ExcelReportGenerator:
         ws.page_margins.bottom = 0.75
         ws.page_margins.header = 0.3
         ws.page_margins.footer = 0.3
-
-        # Колонтитулы
-        from openpyxl.worksheet.header_footer import HeaderFooter
-        hf = HeaderFooter()
-        hf.center = "&C&12&BОтчет по испытанию холодильника"
-        hf.right = "&D &T"
-        ws.oddHeader = hf.center
-        ws.oddFooter = hf.right
     
     def generate_to_buffer(self, data: pd.DataFrame) -> io.BytesIO:
         """Сгенерировать отчет в буфер (для GUI)."""
